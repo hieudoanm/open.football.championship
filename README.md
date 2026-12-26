@@ -11,6 +11,16 @@ The umbrella product contains six championship collections:
 - **OFC Championship** — all 13 OFC member associations in a seeded knockout cup and a one-division round-robin league, with Tuvalu and Kiribati clearly marked as estimated non-FIFA entries.
 - **Europe** — European club formats derived from Opta league and club power ratings, plus all 55 UEFA member associations in a seeded international knockout cup and a 20/20/15 three-division league with direct three-up/three-down seasonal movement.
 
+## Screenshots
+
+![UEFA league simulator in action](assets/demo/uefa-league-demo.gif)
+
+| Simulation hub | UEFA league table |
+| --- | --- |
+| ![Championship simulation hub](assets/demo/simulation-hub.png) | ![UEFA league simulator](assets/demo/uefa-league.png) |
+| **Division league season** | **Division knockout playoff** |
+| ![Three-division league table](assets/demo/division-3-A-league.png) | ![Promotion and relegation knockout](assets/demo/division-3-A-knockout.png) |
+
 ## Structure
 
 - `crates/football-championship-core` — pure Rust engine. Shared deterministic RNG, ratings, Poisson match simulation, round-robin scheduling, standings, knockout resolution, extra time, and penalties live at the crate root; American formats live in `src/american`; CAF/African formats live in `src/african`; OFC/Oceania formats live in `src/oceania`; Asian formats live in `src/asian`; European club formats live in `src/europe`; UEFA international formats live in `src/uefa`; the self-contained FIFA formats live in `src/fifa`.
