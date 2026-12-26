@@ -16,6 +16,7 @@ import {
   PiTrophy,
   PiUsersThree,
 } from "react-icons/pi";
+import Reveal from "@/components/Reveal";
 
 const americanTopThree = AMERICAN_TEAMS.slice(0, 3);
 const africanTopThree = AFRICAN_TEAMS.slice(0, 3);
@@ -139,82 +140,85 @@ export default function HomePage() {
   return (
     <main>
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-14">
-        <div>
-          <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            6 collections · 34 formats · 1 engine
-          </p>
-          <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
-            Simulate football championships from first whistle to trophy.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run a 211-team FIFA Open World Cup plus American, CAF, OFC, Asian,
-            UEFA international and Champions League universes powered by one
-            deterministic Rust engine: global brackets, Monte Carlo analysis,
-            divisional leagues, promotion and relegation playoffs, conference
-            systems, Swiss formats and knockout cups — entirely in your browser.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/simulation" className="btn btn-primary">
-              Browse championships <PiArrowRight aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/fifa" className="btn btn-outline">
-              FIFA World Cup <PiGlobe aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/african" className="btn btn-outline">
-              CAF formats <PiFlagBanner aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/oceania" className="btn btn-outline">
-              OFC formats <PiIsland aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/asian" className="btn btn-outline">
-              Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/europe" className="btn btn-outline">
-              European formats <PiTrophy aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/american" className="btn btn-outline">
-              American formats <PiGlobeHemisphereWest aria-hidden="true" />
-            </Link>
+        <Reveal mode="animate" duration={0.55} y={24}>
+          <div>
+            <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
+              6 collections · 34 formats · 1 engine
+            </p>
+            <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
+              Simulate football championships from first whistle to trophy.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg opacity-75">
+              Run a 211-team FIFA Open World Cup plus American, CAF, OFC, Asian,
+              UEFA international and Champions League universes powered by one
+              deterministic Rust engine: global brackets, Monte Carlo analysis,
+              divisional leagues, promotion and relegation playoffs, conference
+              systems, Swiss formats and knockout cups — entirely in your
+              browser.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/simulation" className="btn btn-primary">
+                Browse championships <PiArrowRight aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/fifa" className="btn btn-outline">
+                FIFA World Cup <PiGlobe aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/african" className="btn btn-outline">
+                CAF formats <PiFlagBanner aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/oceania" className="btn btn-outline">
+                OFC formats <PiIsland aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/asian" className="btn btn-outline">
+                Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/europe" className="btn btn-outline">
+                European formats <PiTrophy aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/american" className="btn btn-outline">
+                American formats <PiGlobeHemisphereWest aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="border-base-300 bg-base-100 rounded-3xl border p-4 shadow-sm">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {seedRows.map((section) => (
-              <div
-                key={section.label}
-                className="bg-base-100 border-base-300 rounded-2xl border p-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-xs opacity-70">{section.label}</p>
-                    <p className="mt-0.5 truncate text-lg font-black">
-                      {flagEmoji(section.teams[0].countryCode)}{" "}
-                      {section.teams[0].name}
-                    </p>
-                  </div>
-                  <span className="badge badge-neutral shrink-0">
-                    {section.teams[0].rankLabel}
-                  </span>
-                </div>
-                <div className="mt-2 grid gap-1">
-                  {section.teams.map((team, index) => (
-                    <div
-                      key={team.key}
-                      className="border-base-300 flex items-center justify-between gap-2 rounded-lg border px-2 py-1 text-xs"
-                    >
-                      <span className="truncate font-semibold">
-                        {index + 1}. {flagEmoji(team.countryCode)} {team.name}
-                      </span>
-                      <span className="shrink-0 opacity-60">
-                        {team.positionLabel}
-                      </span>
+          <div className="border-base-300 bg-base-100 rounded-3xl border p-4 shadow-sm">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {seedRows.map((section) => (
+                <div
+                  key={section.label}
+                  className="bg-base-100 border-base-300 rounded-2xl border p-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs opacity-70">{section.label}</p>
+                      <p className="mt-0.5 truncate text-lg font-black">
+                        {flagEmoji(section.teams[0].countryCode)}{" "}
+                        {section.teams[0].name}
+                      </p>
                     </div>
-                  ))}
+                    <span className="badge badge-neutral shrink-0">
+                      {section.teams[0].rankLabel}
+                    </span>
+                  </div>
+                  <div className="mt-2 grid gap-1">
+                    {section.teams.map((team, index) => (
+                      <div
+                        key={team.key}
+                        className="border-base-300 flex items-center justify-between gap-2 rounded-lg border px-2 py-1 text-xs"
+                      >
+                        <span className="truncate font-semibold">
+                          {index + 1}. {flagEmoji(team.countryCode)} {team.name}
+                        </span>
+                        <span className="shrink-0 opacity-60">
+                          {team.positionLabel}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="border-base-300 border-y">
@@ -345,8 +349,8 @@ export default function HomePage() {
             <p className="mt-4 text-sm opacity-75">
               Opta-rated European clubs in Swiss, round-robin and cup systems,
               plus all 55 UEFA associations in a seeded international cup and a
-              20/20/15 three-division league. Top club:{" "}
-              {europeTopThree[0].name}.
+              20/20/15 three-division league. Top club: {europeTopThree[0].name}
+              .
             </p>
           </Link>
           <Link
