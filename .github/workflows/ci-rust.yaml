@@ -45,7 +45,7 @@ jobs:
       - name: Set up runtimes via ovm
         uses: hieudoanm/open.version.manager@master
         with:
-          install: 'rust'
+          install: 'rust uv'
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Clippy
@@ -60,8 +60,6 @@ jobs:
         run: ./crates/football-championship-wasm/scripts/build-wasm.sh
       - name: Smoke test WebAssembly package
         run: node crates/football-championship-wasm/scripts/smoke-wasm.mjs
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.2
       - name: Test ranking data pipeline
         run: |
           cd packages/data
