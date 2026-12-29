@@ -2,6 +2,8 @@
 //! All logic lives in `football-championship-core`; this binary parses args, loads/saves
 //! the JSON tournament state and prints tables.
 
+mod figlet;
+
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use football_championship_core::europe::clubs::{default_clubs, parse_clubs_csv};
@@ -138,6 +140,7 @@ fn print_standings(t: &Tournament) {
 }
 
 fn main() -> Result<()> {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     match cli.cmd {
         Cmd::New {
