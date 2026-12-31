@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open.football.championship
+Site: https://hieudoanm.github.io/open.football.championship/
+Source: https://github.com/hieudoanm/open.football.championship
+
+/* SITE */
+Last update: 2026/02/24
+Language: English
+Doctype: HTML5

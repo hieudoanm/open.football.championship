@@ -12,6 +12,24 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+    },
+    {
+      '@type': 'SportsEvent',
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      url: SITE_URL,
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
@@ -46,6 +64,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: SITE_URL,
   },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   icons: { icon: [{ url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" }] },
 };
 
@@ -103,6 +122,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </p>
           </div>
         </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       </body>
     </html>
   );
